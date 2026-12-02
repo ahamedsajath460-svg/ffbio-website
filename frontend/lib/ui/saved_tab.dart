@@ -19,7 +19,7 @@ class SavedTab extends StatelessWidget {
           child: ListenableBuilder(
             listenable: store,
             builder: (context, _) => TabBarView(children: [
-              _list(context, store.favorites, 'No favourites yet. Tap the heart on any bio.'),
+              _list(context, store.favorites, 'No favourites yet.'),
               _list(context, store.history, 'Nothing copied yet.', onClear: store.history.isEmpty ? null : store.clearHistory),
             ]),
           ),

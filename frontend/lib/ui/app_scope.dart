@@ -1,28 +1,15 @@
 import 'package:flutter/widgets.dart';
 
-import '../data/api_client.dart';
 import '../data/local_store.dart';
-import '../state/browse_controller.dart';
 
 /// App-wide dependencies, created once and disposed with the app.
 class Deps {
-  factory Deps.create(LocalStore store) {
-    final api = ApiClient();
-    return Deps._(store, api, BrowseController(api));
-  }
+  Deps.create(this.store);
 
-  Deps._(this.store, this.api, this.browse) {
-    browse.start();
-  }
-
-  final ApiClient api;
   final LocalStore store;
-  final BrowseController browse;
 
   void dispose() {
-    browse.dispose();
     store.dispose();
-    api.close();
   }
 }
 
