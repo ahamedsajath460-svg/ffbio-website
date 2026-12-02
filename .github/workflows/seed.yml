@@ -1,0 +1,29 @@
+name: Seed Neon database
+on:
+  workflow_dispatch:
+    inputs:
+      reset:
+        description: "Truncate and reload existing bios (true/false)"
+        default: "false"
+permissions:
+  contents: read
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          cache: false
+      - name: Seed
+        working-directory: backend
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          go mod tidy
+          if [ "${{ inputs.reset }}" = "true" ]; then
+            go run ./cmd/seed -n 120000 -reset
+          else
+            go run ./cmd/seed -n 120000
+          fi
