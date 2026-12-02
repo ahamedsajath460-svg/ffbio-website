@@ -1,6 +1,5 @@
-/// Build-time configuration:  flutter build web --dart-define=API_BASE=/api/v1
+/// App-wide constants. Data is served as static files (see data/api_client.dart).
 class AppConfig {
-  static const apiBase = String.fromEnvironment('API_BASE', defaultValue: '/api/v1');
   static const defaultBioLimit = 100;
   static const maxFavorites = 1000;
   static const maxHistory = 200;
