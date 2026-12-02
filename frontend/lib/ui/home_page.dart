@@ -6,8 +6,9 @@ import '../core/bio_library.dart';
 import '../core/theme.dart';
 import '../data/models.dart';
 import 'bio_card.dart';
-import 'editor_panel.dart';
+import 'editor_page.dart';
 import 'info_sections.dart';
+import 'menu_pages.dart';
 import 'saved_page.dart';
 import 'search_page.dart';
 import 'tab_strip.dart';
@@ -23,14 +24,11 @@ class _HomePageState extends State<HomePage> {
   static const _pageSize = 12;
 
   final _scroll = ScrollController();
-  final _editorKey = GlobalKey();
+  final _scaffoldKey = GlobalKey<ScaffoldState>();
   final _cache = <String, Bio>{};
 
   int _tabIndex = 0;
   int _count = _pageSize;
-  bool _editorOpen = false;
-  String _editorText = 'FF BIO';
-  int _editorSeed = 0;
 
   BioTab get _tab => bioTabs[_tabIndex];
 
@@ -50,27 +48,35 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
-  void _toggleEditor() => setState(() => _editorOpen = !_editorOpen);
-
   void _openEditor([String? text]) {
-    setState(() {
-      if (text != null) {
-        _editorText = text.replaceAll('\n', ' ');
-        _editorSeed++;
-      }
-      _editorOpen = true;
-    });
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final ctx = _editorKey.currentContext;
-      if (ctx != null) {
-        Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 350), curve: Curves.easeOutCubic);
-      }
-    });
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => EditorPage(initialText: text == null ? 'FF BIO' : text.replaceAll('\n', ' ')),
+    ));
   }
 
   Future<void> _openSaved() async {
     final bio = await Navigator.of(context).push<Bio>(MaterialPageRoute(builder: (_) => const SavedPage()));
     if (bio != null && mounted) _openEditor(bio.plain);
+  }
+
+  void _goHome() {
+    if (_scroll.hasClients) {
+      _scroll.animateTo(0, duration: const Duration(milliseconds: 350), curve: Curves.easeOutCubic);
+    }
+  }
+
+  Future<void> _openCategories() async {
+    final i = await Navigator.of(context).push<int>(MaterialPageRoute(builder: (_) => CategoriesPage(current: _tabIndex)));
+    if (i == null || !mounted) return;
+    _selectTab(i);
+    // Bring the bio grid into view: tabs are pinned just below the hero + search bar.
+    if (_scroll.hasClients) {
+      _scroll.animateTo(
+        math.min(_scroll.position.maxScrollExtent, 420.0),
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeOutCubic,
+      );
+    }
   }
 
   Future<void> _openSearch() async {
@@ -82,36 +88,23 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     final tab = _tab;
     return Scaffold(
-      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
-      floatingActionButton: FloatingActionButton(
-        tooltip: 'Search',
-        backgroundColor: Brand.surface,
-        foregroundColor: Brand.redBright,
-        elevation: 6,
-        shape: const CircleBorder(side: BorderSide(color: Brand.red, width: 1.5)),
-        onPressed: _openSearch,
-        child: const Icon(Icons.search_rounded),
+      key: _scaffoldKey,
+      endDrawer: MenuDrawer(
+        onHome: _goHome,
+        onEditor: () => _openEditor(),
+        onSearch: _openSearch,
+        onSaved: _openSaved,
+        onCategories: _openCategories,
       ),
       body: SafeArea(
         bottom: false,
         child: CustomScrollView(
           controller: _scroll,
+          cacheExtent: 700,
           slivers: [
-            SliverToBoxAdapter(child: _TopBar(onSaved: _openSaved)),
-            SliverToBoxAdapter(child: _Hero(onOpenEditor: () => _openEditor())),
-            SliverToBoxAdapter(
-              child: Column(key: _editorKey, children: [
-                _EditorToggle(open: _editorOpen, onTap: _toggleEditor),
-                AnimatedSize(
-                  duration: const Duration(milliseconds: 250),
-                  curve: Curves.easeOutCubic,
-                  alignment: Alignment.topCenter,
-                  child: _editorOpen
-                      ? EditorPanel(key: ValueKey(_editorSeed), initialText: _editorText)
-                      : const SizedBox(width: double.infinity),
-                ),
-              ]),
-            ),
+            SliverToBoxAdapter(child: _TopBar(onMenu: () => _scaffoldKey.currentState?.openEndDrawer())),
+            SliverToBoxAdapter(child: RepaintBoundary(child: _Hero(onOpenEditor: () => _openEditor()))),
+            SliverToBoxAdapter(child: _SearchBar(onTap: _openSearch)),
             SliverPersistentHeader(
               pinned: true,
               delegate: _TabsDelegate(index: _tabIndex, onSelect: _selectTab),
@@ -180,8 +173,8 @@ class _HomePageState extends State<HomePage> {
 }
 
 class _TopBar extends StatelessWidget {
-  const _TopBar({required this.onSaved});
-  final VoidCallback onSaved;
+  const _TopBar({required this.onMenu});
+  final VoidCallback onMenu;
 
   @override
   Widget build(BuildContext context) {
@@ -190,23 +183,17 @@ class _TopBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Brand.border))),
       child: Row(children: [
-        Container(
-          width: 34,
-          height: 34,
-          alignment: Alignment.center,
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: LinearGradient(colors: [Brand.redBright, Brand.redDark], begin: Alignment.topLeft, end: Alignment.bottomRight),
-          ),
-          child: const Text('FF', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Colors.white)),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(9),
+          child: Image.asset('assets/logo.png', width: 36, height: 36, fit: BoxFit.cover),
         ),
         const SizedBox(width: 10),
         const Text('FF BIO CODE', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16, letterSpacing: 0.6)),
         const Spacer(),
         IconButton(
-          tooltip: 'Saved bios',
-          icon: const Icon(Icons.bookmark_border_rounded),
-          onPressed: onSaved,
+          tooltip: 'Menu',
+          icon: const Icon(Icons.menu_rounded),
+          onPressed: onMenu,
         ),
       ]),
     );
@@ -281,9 +268,8 @@ class _Hero extends StatelessWidget {
   }
 }
 
-class _EditorToggle extends StatelessWidget {
-  const _EditorToggle({required this.open, required this.onTap});
-  final bool open;
+class _SearchBar extends StatelessWidget {
+  const _SearchBar({required this.onTap});
   final VoidCallback onTap;
 
   @override
@@ -298,19 +284,19 @@ class _EditorToggle extends StatelessWidget {
           onTap: onTap,
           child: Container(
             height: 48,
-            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: open ? Brand.red : Brand.border),
+              border: Border.all(color: Brand.border),
             ),
-            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Text(open ? 'Close Bio Code Editor' : 'Open Bio Code Editor',
-                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
-              const SizedBox(width: 6),
-              AnimatedRotation(
-                turns: open ? 0.5 : 0,
-                duration: const Duration(milliseconds: 200),
-                child: const Icon(Icons.expand_more_rounded, size: 20),
+            child: const Row(children: [
+              Icon(Icons.search_rounded, size: 22, color: Brand.redBright),
+              SizedBox(width: 10),
+              Expanded(
+                child: Text('Search bios or type your name',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: Brand.muted, fontSize: 14)),
               ),
             ]),
           ),
@@ -361,7 +347,7 @@ class _TabsDelegate extends SliverPersistentHeaderDelegate {
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) =>
-      TabStrip(index: index, onSelect: onSelect);
+      RepaintBoundary(child: TabStrip(index: index, onSelect: onSelect));
 
   @override
   bool shouldRebuild(_TabsDelegate old) => old.index != index;

@@ -20,8 +20,17 @@ List<BioSpan> parseBio(String code) {
 
   void flush() {
     if (buf.isEmpty) return;
-    spans.add(BioSpan(buf.toString(), color, bold, italic));
+    final text = buf.toString();
     buf.clear();
+    // Merge neighbours with identical style: fewer spans = faster text layout.
+    if (spans.isNotEmpty) {
+      final last = spans.last;
+      if (last.color == color && last.bold == bold && last.italic == italic) {
+        spans[spans.length - 1] = BioSpan(last.text + text, color, bold, italic);
+        return;
+      }
+    }
+    spans.add(BioSpan(text, color, bold, italic));
   }
 
   var i = 0;
@@ -52,5 +61,21 @@ List<BioSpan> parseBio(String code) {
     i++;
   }
   flush();
+  return spans;
+}
+
+final _spanCache = <String, List<BioSpan>>{};
+
+/// Same as [parseBio] but remembers recent results, so cards that scroll out
+/// and back in (or reappear after a tab switch) are not parsed again.
+List<BioSpan> parseBioCached(String code) {
+  final hit = _spanCache.remove(code);
+  if (hit != null) {
+    _spanCache[code] = hit; // keep most-recently-used last
+    return hit;
+  }
+  final spans = parseBio(code);
+  _spanCache[code] = spans;
+  if (_spanCache.length > 400) _spanCache.remove(_spanCache.keys.first);
   return spans;
 }

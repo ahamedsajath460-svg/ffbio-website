@@ -29,12 +29,12 @@ class BioCard extends StatefulWidget {
 
 class _BioCardState extends State<BioCard> {
   // Parsed once per mounted card and released when the card scrolls off-screen.
-  late List<BioSpan> _spans = parseBio(widget.bio.code);
+  late List<BioSpan> _spans = parseBioCached(widget.bio.code);
 
   @override
   void didUpdateWidget(BioCard old) {
     super.didUpdateWidget(old);
-    if (old.bio.code != widget.bio.code) _spans = parseBio(widget.bio.code);
+    if (old.bio.code != widget.bio.code) _spans = parseBioCached(widget.bio.code);
   }
 
   String get _label {
@@ -47,7 +47,8 @@ class _BioCardState extends State<BioCard> {
   Widget build(BuildContext context) {
     final bio = widget.bio;
     final store = AppScope.of(context).store;
-    return Container(
+    return RepaintBoundary(
+      child: Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: Brand.surface,
@@ -141,6 +142,7 @@ class _BioCardState extends State<BioCard> {
           ),
         ],
       ),
+    ),
     );
   }
 

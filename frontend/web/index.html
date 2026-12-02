@@ -9,9 +9,62 @@
   <meta name="description" content="Free Fire Bio Code">
   <meta name="theme-color" content="#070708">
   <title>FF Bio Code</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #070708; overscroll-behavior: none; }
+    /* Instant splash: looks like the app header, so there is no black screen
+       while Flutter downloads and starts. Removed on the first Flutter frame. */
+    #splash {
+      position: fixed; inset: 0; z-index: 10; background: #070708;
+      font-family: Roboto, Arial, sans-serif; color: #f4f4f5;
+      transition: opacity .25s ease;
+    }
+    #splash .bar {
+      height: 56px; box-sizing: border-box; padding: 0 12px;
+      display: flex; align-items: center; border-bottom: 1px solid #26262a;
+    }
+    #splash .logo { width: 36px; height: 36px; border-radius: 9px; margin-right: 10px; display: block; }
+    #splash .name { font-weight: 900; font-size: 16px; letter-spacing: .6px; }
+    #splash .hero {
+      padding: 56px 20px; text-align: center;
+      background: radial-gradient(circle at 50% -10%, rgba(225,29,46,.25), rgba(7,7,8,0) 60%);
+    }
+    #splash .spin {
+      width: 34px; height: 34px; margin: 0 auto 18px; border-radius: 50%;
+      border: 3px solid #26262a; border-top-color: #e11d2e;
+      animation: sp .8s linear infinite;
+    }
+    #splash .t { font-size: 26px; font-weight: 900; line-height: 1.15; }
+    @keyframes sp { to { transform: rotate(360deg); } }
+  </style>
 </head>
-<body style="background:#070708;margin:0;overscroll-behavior:none">
+<body>
+  <div id="splash">
+    <div class="bar"><img class="logo" src="icons/Icon-192.png" alt=""><div class="name">FF BIO CODE</div></div>
+    <div class="hero">
+      <div class="spin"></div>
+      <div class="t">FREE FIRE BIO CODE</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var done = false;
+      function hide() {
+        if (done) return;
+        done = true;
+        var s = document.getElementById('splash');
+        if (!s) return;
+        s.style.opacity = '0';
+        setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 280);
+      }
+      window.addEventListener('flutter-first-frame', hide);
+      // Safety net so the splash can never get stuck.
+      setTimeout(hide, 15000);
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
