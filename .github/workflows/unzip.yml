@@ -1,0 +1,21 @@
+name: Unzip upload
+on:
+  push:
+    paths: ["ffbio-upload.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit
+        run: |
+          unzip -o ffbio-upload.zip
+          rm ffbio-upload.zip
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack ffbio-upload.zip"
+          git push
