@@ -1,14 +1,23 @@
 import 'package:flutter/material.dart';
 
 import '../core/bio_parser.dart';
+import '../core/theme.dart';
 
 /// Renders a parsed bio with its colours on a dark "in-game" background.
 class BioPreview extends StatelessWidget {
-  const BioPreview({super.key, required this.spans, this.maxLines, this.fontSize = 18, this.boxed = false});
+  const BioPreview({
+    super.key,
+    required this.spans,
+    this.maxLines,
+    this.fontSize = 18,
+    this.boxed = false,
+    this.align = TextAlign.start,
+  });
   final List<BioSpan> spans;
   final int? maxLines;
   final double fontSize;
   final bool boxed;
+  final TextAlign align;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +34,7 @@ class BioPreview extends StatelessWidget {
           ),
       ]),
       style: TextStyle(fontSize: fontSize, height: 1.3),
+      textAlign: align,
       maxLines: maxLines,
       overflow: TextOverflow.ellipsis,
     );
@@ -32,7 +42,10 @@ class BioPreview extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: const Color(0xFF07070C), borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(color: Brand.preview,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Brand.border),
+      ),
       child: text,
     );
   }

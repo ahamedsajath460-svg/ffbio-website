@@ -3,20 +3,24 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../core/bio_parser.dart';
+import '../core/theme.dart';
 import '../data/models.dart';
 import 'app_scope.dart';
 import 'bio_preview.dart';
 import 'copy_action.dart';
 
-/// Fixed-height card so lists can be laid out without measuring every child.
+/// Fixed-height card: dark preview box on top, label + edit + copy below.
 /// The height grows with the user's text-size setting (clamped in main.dart).
 class BioCard extends StatefulWidget {
-  const BioCard({super.key, required this.bio});
+  const BioCard({super.key, required this.bio, this.onEdit});
   final Bio bio;
+
+  /// Called when the pencil is tapped (opens the editor with this bio's text).
+  final ValueChanged<Bio>? onEdit;
 
   static double heightOf(BuildContext context) {
     final scale = math.max(1.0, math.min(1.5, MediaQuery.textScalerOf(context).scale(1)));
-    return 176 + (scale - 1.0) * 112;
+    return 196 + (scale - 1.0) * 70;
   }
 
   @override
@@ -33,74 +37,109 @@ class _BioCardState extends State<BioCard> {
     if (old.bio.code != widget.bio.code) _spans = parseBio(widget.bio.code);
   }
 
+  String get _label {
+    final c = widget.bio.category;
+    if (c == 'custom') return 'Custom Bio';
+    return '$c Bios';
+  }
+
   @override
   Widget build(BuildContext context) {
     final bio = widget.bio;
     final store = AppScope.of(context).store;
-    final scheme = Theme.of(context).colorScheme;
-    return Card(
-      margin: EdgeInsets.zero,
-      color: const Color(0xFF171722),
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 12, 6, 6),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: Brand.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Brand.border),
+      ),
+      child: Column(
+        children: [
+          Expanded(
+            child: Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              decoration: BoxDecoration(color: const Color(0xFF07070C), borderRadius: BorderRadius.circular(10)),
-              child: BioPreview(spans: _spans, maxLines: 1, fontSize: 17),
-            ),
-            const SizedBox(height: 8),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(right: 6),
-                child: Text(
-                  bio.code,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontFamily: 'monospace', fontSize: 11.5, color: scheme.onSurfaceVariant),
-                ),
+              decoration: BoxDecoration(
+                color: Brand.preview,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: const Color(0xFF1B1B1F)),
+              ),
+              child: Stack(
+                children: [
+                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
+                      child: BioPreview(spans: _spans, maxLines: 5, fontSize: 13, align: TextAlign.center),
+                    ),
+                  ),
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: ListenableBuilder(
+                      listenable: store,
+                      builder: (context, _) {
+                        final fav = store.isFavorite(bio.code);
+                        return IconButton(
+                          tooltip: fav ? 'Remove favourite' : 'Add to favourites',
+                          constraints: const BoxConstraints.tightFor(width: 34, height: 34),
+                          padding: EdgeInsets.zero,
+                          iconSize: 16,
+                          icon: Icon(fav ? Icons.favorite : Icons.favorite_border,
+                              color: fav ? Brand.redBright : Brand.muted),
+                          onPressed: () => _toggleFav(context),
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
-            Row(
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 34,
+            child: Row(
               children: [
                 // Shrinks and ellipsizes on narrow phones instead of overflowing.
                 Expanded(
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(color: scheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(20)),
-                      child: Text('${bio.category} · ${bio.length}',
-                          maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11.5)),
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: Brand.surface2,
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(color: Brand.border),
+                      ),
+                      child: Text(_label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 9.5, color: Brand.muted)),
                     ),
                   ),
                 ),
-                ListenableBuilder(
-                  listenable: store,
-                  builder: (context, _) {
-                    final fav = store.isFavorite(bio.code);
-                    return IconButton(
-                      tooltip: fav ? 'Remove favourite' : 'Add to favourites',
-                      icon: Icon(fav ? Icons.favorite : Icons.favorite_border, color: fav ? Colors.pinkAccent : null),
-                      onPressed: () => _toggleFav(context),
-                    );
-                  },
+                IconButton(
+                  tooltip: 'Edit in editor',
+                  constraints: const BoxConstraints.tightFor(width: 34, height: 34),
+                  padding: EdgeInsets.zero,
+                  iconSize: 18,
+                  color: Brand.text,
+                  icon: const Icon(Icons.edit_rounded),
+                  onPressed: widget.onEdit == null ? null : () => widget.onEdit!(bio),
                 ),
-                FilledButton.tonalIcon(
-                  style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
+                IconButton(
+                  tooltip: 'Copy',
+                  constraints: const BoxConstraints.tightFor(width: 34, height: 34),
+                  padding: EdgeInsets.zero,
+                  iconSize: 18,
+                  color: Brand.redBright,
+                  icon: const Icon(Icons.copy_rounded),
                   onPressed: () => copyBio(context, bio),
-                  icon: const Icon(Icons.copy_rounded, size: 18),
-                  label: const Text('Copy'),
                 ),
               ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

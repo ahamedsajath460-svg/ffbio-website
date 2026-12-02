@@ -1,7 +1,7 @@
 # GitHub-only hosting (no server, no database)
 
-The app runs fully in the browser and is hosted on GitHub Pages. The ready-made bio library has been removed;
-the app currently shows only the Saved screen (favourites and copy history, kept in browser storage).
+The app runs fully in the browser and is hosted on GitHub Pages. Bios are generated offline inside the app (tabs: Trending, Premium, Premium Coloured, plus one per category).
+Favourites and copy history are kept in browser storage. There are no ads.
 
 1. Repo **Settings > Pages > Source: GitHub Actions**.
 2. Add `.github/workflows/deploy-frontend.yml` (copy of `docs/deploy-frontend.yml`) through the GitHub web UI.

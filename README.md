@@ -2,7 +2,7 @@
 
 Free Fire bio code library of ready-made, colour-coded bios. **Flutter Web** frontend, **Go** REST API, **PostgreSQL** storage, **Redis** cache. No external APIs, no API keys.
 
-> **GitHub-only mode:** the app runs entirely in the browser on GitHub Pages. The ready-made bio library was removed, so the app currently has only the Saved screen. See [docs/GITHUB_ONLY.md](docs/GITHUB_ONLY.md). The Go API / PostgreSQL / Redis parts below are optional and not used by the app.
+> **GitHub-only mode (UI v2):** the app runs entirely in the browser on GitHub Pages. The red + black UI (hero, pinned tabs, 2-column bio cards, Load More, editor, search, saved) is built from an offline library generated inside the app (`lib/core/bio_library.dart`, `lib/core/lib_data.dart`). No ads, no tracking, no API keys. See [docs/GITHUB_ONLY.md](docs/GITHUB_ONLY.md). The Go API / PostgreSQL / Redis parts below are optional and not used by the app.
 
 ```
 Browser (Flutter Web, CanvasKit)

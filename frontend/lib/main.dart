@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'core/theme.dart';
 import 'data/local_store.dart';
 import 'ui/app_scope.dart';
 import 'ui/home_page.dart';
@@ -31,14 +32,9 @@ class _AppState extends State<App> {
     return AppScope(
       deps: _deps,
       child: MaterialApp(
-        title: 'FF Bio Studio',
+        title: 'FF Bio Code',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          useMaterial3: true,
-          brightness: Brightness.dark,
-          colorSchemeSeed: const Color(0xFFFF6A00),
-          scaffoldBackgroundColor: const Color(0xFF0E0E14),
-        ),
+        theme: Brand.theme(),
         // Respect the user's text size on phones, but cap it so the fixed-height
         // cards (BioCard.heightOf) never overflow. BioCard assumes this 1.5 cap.
         builder: (context, child) =>
