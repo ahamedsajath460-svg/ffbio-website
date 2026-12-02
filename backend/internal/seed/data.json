@@ -1,0 +1,546 @@
+{
+ "categories": [
+  {
+   "slug": "attitude",
+   "name": "Attitude",
+   "phrases": [
+    "King of Kings",
+    "No Mercy",
+    "Born to Rule",
+    "Dont Mess",
+    "Silent Killer",
+    "Boss Mode",
+    "Fear Me",
+    "Alpha Male",
+    "Dark Soul",
+    "Own Rules",
+    "Unstoppable",
+    "Pure Attitude"
+   ]
+  },
+  {
+   "slug": "gaming",
+   "name": "Gaming",
+   "phrases": [
+    "Headshot Only",
+    "Booyah",
+    "Rush Master",
+    "Sniper Elite",
+    "Clutch God",
+    "Pro Player",
+    "Rank Pusher",
+    "Heroic Soul",
+    "Grandmaster",
+    "Last Zone",
+    "One Tap",
+    "Squad Leader"
+   ]
+  },
+  {
+   "slug": "clan",
+   "name": "Clan & Guild",
+   "phrases": [
+    "Guild Leader",
+    "Clan Legend",
+    "Team Elite",
+    "Squad Goals",
+    "Family First",
+    "War Ready",
+    "Brothers",
+    "Ghost Squad",
+    "Royal Clan",
+    "United",
+    "Top Guild",
+    "Elite Force"
+   ]
+  },
+  {
+   "slug": "love",
+   "name": "Love",
+   "phrases": [
+    "Love You",
+    "My Queen",
+    "Only You",
+    "Forever Mine",
+    "Heart Beat",
+    "True Love",
+    "My Everything",
+    "Soulmate",
+    "Sweet Heart",
+    "Always Yours",
+    "Mine Forever",
+    "Love Story"
+   ]
+  },
+  {
+   "slug": "sad",
+   "name": "Sad",
+   "phrases": [
+    "Broken Soul",
+    "Lonely Night",
+    "Lost Alone",
+    "Silent Tears",
+    "Empty Heart",
+    "Missing You",
+    "Hurt Inside",
+    "Fading Away",
+    "No One",
+    "Pain Within",
+    "Cold World",
+    "Lost Hope"
+   ]
+  },
+  {
+   "slug": "funny",
+   "name": "Funny",
+   "phrases": [
+    "Noob Slayer",
+    "Lag Victim",
+    "Pro Noob",
+    "Just Vibing",
+    "Chill Bro",
+    "Camper King",
+    "Snack Break",
+    "Ping 999",
+    "Oops Dead",
+    "Lucky Guy",
+    "Not Pro",
+    "Bush Camper"
+   ]
+  },
+  {
+   "slug": "stylish",
+   "name": "Stylish",
+   "phrases": [
+    "Royal Vibes",
+    "Style King",
+    "Cool Boy",
+    "Neon Soul",
+    "Star Boy",
+    "Golden Era",
+    "Diamond",
+    "Swag Mode",
+    "Ice Cold",
+    "Rare Gem",
+    "Classy",
+    "Legend Vibes"
+   ]
+  },
+  {
+   "slug": "motivation",
+   "name": "Motivation",
+   "phrases": [
+    "Never Quit",
+    "Stay Strong",
+    "Rise Again",
+    "Keep Going",
+    "Be Fearless",
+    "Dream Big",
+    "Hustle Hard",
+    "Stay Humble",
+    "Believe",
+    "Work Silently",
+    "No Limits",
+    "Win Daily"
+   ]
+  }
+ ],
+ "palettes": [
+  {
+   "name": "Fire",
+   "colors": [
+    "#FF0000",
+    "#FF9900"
+   ]
+  },
+  {
+   "name": "Sunset",
+   "colors": [
+    "#FF512F",
+    "#F09819"
+   ]
+  },
+  {
+   "name": "Ocean",
+   "colors": [
+    "#00C6FF",
+    "#0072FF"
+   ]
+  },
+  {
+   "name": "Toxic",
+   "colors": [
+    "#39FF14",
+    "#00FFFF"
+   ]
+  },
+  {
+   "name": "Royal Gold",
+   "colors": [
+    "#FFD700",
+    "#FF8C00"
+   ]
+  },
+  {
+   "name": "Candy",
+   "colors": [
+    "#FF69B4",
+    "#00BFFF"
+   ]
+  },
+  {
+   "name": "Mint",
+   "colors": [
+    "#00FFA3",
+    "#03E1FF"
+   ]
+  },
+  {
+   "name": "Lava",
+   "colors": [
+    "#FF0000",
+    "#FF4500",
+    "#FFD700"
+   ]
+  },
+  {
+   "name": "Rainbow",
+   "colors": [
+    "#FF0000",
+    "#FF9900",
+    "#FFFF00",
+    "#00FF00",
+    "#00BFFF",
+    "#8B00FF"
+   ]
+  },
+  {
+   "name": "Aurora",
+   "colors": [
+    "#00FF87",
+    "#60EFFF"
+   ]
+  },
+  {
+   "name": "Violet Storm",
+   "colors": [
+    "#8A2BE2",
+    "#FF00FF"
+   ]
+  },
+  {
+   "name": "Ice",
+   "colors": [
+    "#FFFFFF",
+    "#00E5FF"
+   ]
+  },
+  {
+   "name": "Blood",
+   "colors": [
+    "#8B0000",
+    "#FF0000"
+   ]
+  },
+  {
+   "name": "Peach",
+   "colors": [
+    "#FF9A9E",
+    "#FECFEF"
+   ]
+  },
+  {
+   "name": "Galaxy",
+   "colors": [
+    "#7F00FF",
+    "#E100FF"
+   ]
+  },
+  {
+   "name": "Lime",
+   "colors": [
+    "#CCFF00",
+    "#00FF00"
+   ]
+  },
+  {
+   "name": "Cherry",
+   "colors": [
+    "#FF0844",
+    "#FFB199"
+   ]
+  },
+  {
+   "name": "Cyber",
+   "colors": [
+    "#00F5FF",
+    "#FF00E5"
+   ]
+  },
+  {
+   "name": "Emerald",
+   "colors": [
+    "#00B09B",
+    "#96C93D"
+   ]
+  },
+  {
+   "name": "Gold Rush",
+   "colors": [
+    "#F7971E",
+    "#FFD200"
+   ]
+  },
+  {
+   "name": "Pinky",
+   "colors": [
+    "#FF0080",
+    "#FF8CFF"
+   ]
+  },
+  {
+   "name": "Electric",
+   "colors": [
+    "#00FFFF",
+    "#7B68EE"
+   ]
+  },
+  {
+   "name": "Fresh",
+   "colors": [
+    "#43E97B",
+    "#38F9D7"
+   ]
+  },
+  {
+   "name": "Flame Blue",
+   "colors": [
+    "#00D2FF",
+    "#3A47D5"
+   ]
+  },
+  {
+   "name": "Warm",
+   "colors": [
+    "#F83600",
+    "#F9D423"
+   ]
+  },
+  {
+   "name": "Purple Rain",
+   "colors": [
+    "#DA22FF",
+    "#9733EE"
+   ]
+  },
+  {
+   "name": "Silver",
+   "colors": [
+    "#FFFFFF",
+    "#BDBDBD"
+   ]
+  },
+  {
+   "name": "Tropical",
+   "colors": [
+    "#FF512F",
+    "#DD2476",
+    "#FFD700"
+   ]
+  },
+  {
+   "name": "Spring",
+   "colors": [
+    "#00FF00",
+    "#FFFF00"
+   ]
+  },
+  {
+   "name": "Pastel",
+   "colors": [
+    "#FFB6C1",
+    "#B0E0E6",
+    "#98FB98"
+   ]
+  },
+  {
+   "name": "Red Blue",
+   "colors": [
+    "#FF0000",
+    "#0000FF"
+   ]
+  },
+  {
+   "name": "Sky",
+   "colors": [
+    "#87CEEB",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "name": "Gold Pink",
+   "colors": [
+    "#FFD700",
+    "#FF1493"
+   ]
+  },
+  {
+   "name": "Matrix",
+   "colors": [
+    "#00FF41",
+    "#008F11"
+   ]
+  },
+  {
+   "name": "Magenta Gold",
+   "colors": [
+    "#FF00FF",
+    "#FFD700"
+   ]
+  },
+  {
+   "name": "Orange Teal",
+   "colors": [
+    "#FF8C00",
+    "#00CED1"
+   ]
+  },
+  {
+   "name": "Cotton",
+   "colors": [
+    "#A18CD1",
+    "#FBC2EB"
+   ]
+  },
+  {
+   "name": "Solid White",
+   "colors": [
+    "#FFFFFF"
+   ]
+  },
+  {
+   "name": "Solid Red",
+   "colors": [
+    "#FF0000"
+   ]
+  },
+  {
+   "name": "Solid Cyan",
+   "colors": [
+    "#00FFFF"
+   ]
+  }
+ ],
+ "decors": [
+  [
+   "",
+   ""
+  ],
+  [
+   "★ ",
+   " ★"
+  ],
+  [
+   "꧁",
+   "꧂"
+  ],
+  [
+   "『",
+   "』"
+  ],
+  [
+   "【",
+   "】"
+  ],
+  [
+   "〄 ",
+   ""
+  ],
+  [
+   "☠ ",
+   " ☠"
+  ],
+  [
+   "♛ ",
+   " ♛"
+  ],
+  [
+   "✦ ",
+   " ✦"
+  ],
+  [
+   "⚡",
+   "⚡"
+  ],
+  [
+   "♥ ",
+   " ♥"
+  ],
+  [
+   "⌈",
+   "⌋"
+  ],
+  [
+   "ツ",
+   ""
+  ],
+  [
+   "༺",
+   "༻"
+  ],
+  [
+   "•°",
+   "°•"
+  ],
+  [
+   "★彡",
+   "彡★"
+  ],
+  [
+   "❖ ",
+   " ❖"
+  ],
+  [
+   "☆ ",
+   " ☆"
+  ],
+  [
+   "✿ ",
+   " ✿"
+  ],
+  [
+   "⚔ ",
+   " ⚔"
+  ],
+  [
+   "◥",
+   "◤"
+  ],
+  [
+   "▶ ",
+   " ◀"
+  ],
+  [
+   "♠ ",
+   " ♠"
+  ],
+  [
+   "☬ ",
+   " ☬"
+  ]
+ ],
+ "styles": [
+  {
+   "bold": false,
+   "italic": false
+  },
+  {
+   "bold": true,
+   "italic": false
+  },
+  {
+   "bold": false,
+   "italic": true
+  }
+ ]
+}

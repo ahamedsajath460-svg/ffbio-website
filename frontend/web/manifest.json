@@ -1,0 +1,9 @@
+{
+  "name": "FF Bio Studio",
+  "short_name": "FF Bio",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0E0E14",
+  "theme_color": "#FF6A00",
+  "description": "Free Fire bio code generator and library."
+}

@@ -1,0 +1,80 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ffbio
+      POSTGRES_USER: ffbio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ffbio -d ffbio"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # Not published to the host: only reachable from the compose network.
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}",
+              "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    environment: &backend_env
+      HTTP_ADDR: ":8080"
+      DATABASE_URL: postgres://ffbio:${POSTGRES_PASSWORD}@postgres:5432/ffbio?sslmode=disable
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      RATE_LIMIT_PER_MIN: ${RATE_LIMIT_PER_MIN:-240}
+      TRUST_PROXY: "true"
+      BIO_MAX_LEN: ${BIO_MAX_LEN:-100}
+      AUTO_MIGRATE: "true"
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend: { condition: service_healthy }
+    ports:
+      - "${PUBLIC_PORT:-8080}:80"
+
+  # One-off job:  docker compose --profile tools run --rm seed
+  seed:
+    build: ./backend
+    profiles: ["tools"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    environment: *backend_env
+    entrypoint: ["/app/seed"]
+    command: ["-n", "120000"]
+
+  # Load test: set RATE_LIMIT_PER_MIN=0 in .env, `docker compose up -d backend`, then
+  #   docker compose --profile tools run --rm bench
+  bench:
+    build: ./backend
+    profiles: ["tools"]
+    depends_on:
+      backend: { condition: service_healthy }
+    entrypoint: ["/app/bench"]
+    command: ["-base", "http://backend:8080", "-c", "50", "-d", "30s"]
+
+volumes:
+  pgdata:

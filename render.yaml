@@ -1,0 +1,27 @@
+# Render Blueprint for the Go API (Render > New > Blueprint > pick this repo).
+# Secrets are entered in the Render dashboard (sync: false), never committed.
+services:
+  - type: web
+    name: ffbio-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL        # Neon DIRECT connection string (host without "-pooler"), ...?sslmode=require
+        sync: false
+      - key: REDIS_URL           # optional: Upstash "rediss://..." URL. Leave empty to run without Redis.
+        sync: false
+      - key: ALLOWED_ORIGINS     # your frontend origin, e.g. https://yourname.github.io  (no path, no trailing slash)
+        sync: false
+      - key: TRUST_PROXY
+        value: "true"
+      - key: CLIENT_IP_HEADER
+        value: X-Forwarded-For
+      - key: BIO_MAX_LEN
+        value: "100"
+      - key: RATE_LIMIT_PER_MIN
+        value: "240"
+      - key: AUTO_MIGRATE
+        value: "true"
