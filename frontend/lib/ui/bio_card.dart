@@ -81,7 +81,6 @@ class _BioCardState extends State<BioCard> {
                       builder: (context, _) {
                         final fav = store.isFavorite(bio.code);
                         return IconButton(
-                          tooltip: fav ? 'Remove favourite' : 'Add to favourites',
                           constraints: const BoxConstraints.tightFor(width: 34, height: 34),
                           padding: EdgeInsets.zero,
                           iconSize: 16,
@@ -120,7 +119,6 @@ class _BioCardState extends State<BioCard> {
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Edit in editor',
                   constraints: const BoxConstraints.tightFor(width: 34, height: 34),
                   padding: EdgeInsets.zero,
                   iconSize: 18,
@@ -129,7 +127,6 @@ class _BioCardState extends State<BioCard> {
                   onPressed: widget.onEdit == null ? null : () => widget.onEdit!(bio),
                 ),
                 IconButton(
-                  tooltip: 'Copy',
                   constraints: const BoxConstraints.tightFor(width: 34, height: 34),
                   padding: EdgeInsets.zero,
                   iconSize: 18,

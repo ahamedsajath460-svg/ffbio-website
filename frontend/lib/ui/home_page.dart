@@ -61,15 +61,20 @@ class _HomePageState extends State<HomePage> {
         final page = await BioApi.fetchPage(BioApi.sourceFor(tab), d.nextPage);
         d.nextPage++;
         final items = page.bios.where((b) => BioApi.accepts(tab, b)).toList();
-        d.bios.addAll(items);
         got += items.length;
         if (!page.hasMore) d.done = true;
+        // Show bios as soon as each page arrives instead of waiting for all pages.
+        if (items.isNotEmpty && mounted) setState(() => d.bios.addAll(items));
       }
     } catch (_) {
       d.failed = true;
     }
     if (!mounted) return;
     setState(() => d.loading = false);
+    // Fetch the next page quietly now, so "Load More" is instant.
+    if (!d.done && !d.failed) {
+      BioApi.fetchPage(BioApi.sourceFor(tab), d.nextPage).then((_) {}, onError: (_) {});
+    }
   }
 
   void _selectTab(int i) {
@@ -242,9 +247,8 @@ class _TopBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Brand.border))),
       child: Row(children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(9),
-          child: Image.asset('assets/logo.png', width: 36, height: 36, fit: BoxFit.cover),
+        ClipOval(
+          child: Image.asset('assets/logo.png', width: 40, height: 40, cacheWidth: 120, fit: BoxFit.cover),
         ),
         const SizedBox(width: 10),
         const Text('FF BIO CODE', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16, letterSpacing: 0.6)),

@@ -17,6 +17,9 @@ class Bio {
   final String category, code, plain;
   final int length;
 
+  /// Lowercase text used by search, computed once per bio.
+  late final String searchKey = plain.toLowerCase();
+
   Map<String, dynamic> toJson() =>
       {'id': id, 'category': category, 'code': code, 'plain': plain, 'length': length};
 }

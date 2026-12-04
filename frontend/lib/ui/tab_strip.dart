@@ -51,9 +51,8 @@ class _TabStripState extends State<TabStrip> {
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-        color: Color(0xF2070708),
+        color: Brand.bg,
         border: Border(bottom: BorderSide(color: Brand.border)),
-        boxShadow: [BoxShadow(color: Color(0x99000000), blurRadius: 12, offset: Offset(0, 4))],
       ),
       alignment: Alignment.center,
       child: Row(children: [
@@ -77,9 +76,6 @@ class _TabStripState extends State<TabStrip> {
                       color: selected ? Brand.red : Brand.surface,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: selected ? Brand.redBright : Brand.border),
-                      boxShadow: selected
-                          ? [BoxShadow(color: Brand.red.withOpacity(0.45), blurRadius: 10)]
-                          : null,
                     ),
                     child: Text(
                       bioTabs[i].label,

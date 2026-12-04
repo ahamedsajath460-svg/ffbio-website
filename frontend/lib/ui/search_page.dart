@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
@@ -17,6 +19,8 @@ class _SearchPageState extends State<SearchPage> {
   List<Bio> _results = const [];
   List<Bio> _api = const [];
   bool _loading = true, _failed = false;
+  Timer? _debounce;
+  int _searchId = 0;
 
   @override
   void initState() {
@@ -26,7 +30,7 @@ class _SearchPageState extends State<SearchPage> {
       if (!mounted) return;
       _api = list;
       setState(() => _loading = false);
-      if (_controller.text.trim().isNotEmpty) _onChanged(_controller.text);
+      if (_controller.text.trim().isNotEmpty) _search(_controller.text);
     }).catchError((_) {
       if (mounted) setState(() {
         _loading = false;
@@ -37,16 +41,44 @@ class _SearchPageState extends State<SearchPage> {
 
   @override
   void dispose() {
+    _debounce?.cancel();
+    _searchId++;
     _controller.dispose();
     super.dispose();
   }
 
+  /// Waits until typing pauses, so every key press stays instant.
   void _onChanged(String v) {
+    _debounce?.cancel();
+    if (v.trim().isEmpty) {
+      _searchId++;
+      setState(() => _results = const []);
+      return;
+    }
+    setState(() {}); // updates only the clear button; cards keep their state
+    _debounce = Timer(const Duration(milliseconds: 220), () => _search(v));
+  }
+
+  /// Scans the library in small chunks, yielding to the browser between them.
+  /// A newer search cancels an older one.
+  Future<void> _search(String v) async {
+    final id = ++_searchId;
     final q = v.trim().toLowerCase();
-    final fromApi = q.isEmpty
-        ? const <Bio>[]
-        : _api.where((b) => b.plain.toLowerCase().contains(q)).take(60).toList();
-    setState(() => _results = fromApi);
+    if (q.isEmpty) {
+      setState(() => _results = const []);
+      return;
+    }
+    final found = <Bio>[];
+    final list = _api;
+    for (var i = 0; i < list.length && found.length < 60; i++) {
+      if (list[i].searchKey.contains(q)) found.add(list[i]);
+      if (i % 4000 == 3999) {
+        await Future<void>.delayed(Duration.zero);
+        if (id != _searchId || !mounted) return;
+      }
+    }
+    if (id != _searchId || !mounted) return;
+    setState(() => _results = found);
   }
 
   @override
@@ -107,7 +139,7 @@ class _SearchPageState extends State<SearchPage> {
               ),
               itemCount: _results.length,
               itemBuilder: (_, i) => BioCard(
-                key: ValueKey('${_controller.text}:$i'),
+                key: ObjectKey(_results[i]),
                 bio: _results[i],
                 onEdit: (b) => Navigator.of(context).pop(b),
               ),

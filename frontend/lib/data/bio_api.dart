@@ -125,9 +125,15 @@ class BioApi {
     final root = await _getJson('all.json');
     final raw = _items(root);
     final out = <Bio>[];
+    // Convert in small chunks and give the browser a frame in between,
+    // so a big library never freezes scrolling, typing or animations.
     for (var i = 0; i < raw.length; i++) {
       final b = _toBio(raw[i], 'bio', i + 1);
-      if (b != null) out.add(b);
+      if (b != null) {
+        b.searchKey; // build the lowercase search key now, not while typing
+        out.add(b);
+      }
+      if (i % 1500 == 1499) await Future<void>.delayed(Duration.zero);
     }
     return out;
   }

@@ -52,9 +52,8 @@ class MenuDrawer extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 20, 12, 16),
             decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Brand.border))),
             child: Row(children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.asset('assets/logo.png', width: 40, height: 40, fit: BoxFit.cover),
+              ClipOval(
+                child: Image.asset('assets/logo.png', width: 44, height: 44, cacheWidth: 132, fit: BoxFit.cover),
               ),
               const SizedBox(width: 12),
               const Expanded(
