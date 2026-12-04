@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../core/bio_library.dart';
 import '../core/theme.dart';
+import '../data/bio_api.dart';
 import '../data/models.dart';
 import 'bio_card.dart';
 
-/// Search the library, or type your own name to get colour bios made from it.
+/// Searches the bios loaded from the API.
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
   @override
@@ -15,6 +15,25 @@ class SearchPage extends StatefulWidget {
 class _SearchPageState extends State<SearchPage> {
   final _controller = TextEditingController();
   List<Bio> _results = const [];
+  List<Bio> _api = const [];
+  bool _loading = true, _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Whole library (all.json) is loaded once so search matches real bios.
+    BioApi.all().then((list) {
+      if (!mounted) return;
+      _api = list;
+      setState(() => _loading = false);
+      if (_controller.text.trim().isNotEmpty) _onChanged(_controller.text);
+    }).catchError((_) {
+      if (mounted) setState(() {
+        _loading = false;
+        _failed = true;
+      });
+    });
+  }
 
   @override
   void dispose() {
@@ -22,7 +41,13 @@ class _SearchPageState extends State<SearchPage> {
     super.dispose();
   }
 
-  void _onChanged(String v) => setState(() => _results = BioLibrary.search(v));
+  void _onChanged(String v) {
+    final q = v.trim().toLowerCase();
+    final fromApi = q.isEmpty
+        ? const <Bio>[]
+        : _api.where((b) => b.plain.toLowerCase().contains(q)).take(60).toList();
+    setState(() => _results = fromApi);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +62,7 @@ class _SearchPageState extends State<SearchPage> {
           textInputAction: TextInputAction.search,
           onChanged: _onChanged,
           decoration: const InputDecoration(
-            hintText: 'Search bios or type your name',
+            hintText: 'Search bios',
             hintStyle: TextStyle(color: Brand.muted),
             border: InputBorder.none,
             counterText: '',
@@ -60,8 +85,12 @@ class _SearchPageState extends State<SearchPage> {
               child: Padding(
                 padding: const EdgeInsets.all(28),
                 child: Text(
-                  empty
-                      ? 'Try "Booyah", "King" or your own name.\nYour text turns into ready-to-copy colour bios.'
+                  _failed
+                      ? 'Could not load bios. Check your internet.'
+                      : _loading
+                      ? 'Loading bios...'
+                      : empty
+                      ? 'Type a word to search the bios.'
                       : 'No bios found. Try a shorter word.',
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: Brand.muted, height: 1.5),

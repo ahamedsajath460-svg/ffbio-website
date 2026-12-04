@@ -8,6 +8,9 @@ func TestBuild120k(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if d.Combinations() == 0 {
+		t.Skip("no phrases in data.json")
+	}
 	recs, err := Build(d, 120000, 100)
 	if err != nil {
 		t.Fatal(err)

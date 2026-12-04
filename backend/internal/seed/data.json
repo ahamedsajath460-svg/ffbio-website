@@ -3,146 +3,42 @@
   {
    "slug": "attitude",
    "name": "Attitude",
-   "phrases": [
-    "King of Kings",
-    "No Mercy",
-    "Born to Rule",
-    "Dont Mess",
-    "Silent Killer",
-    "Boss Mode",
-    "Fear Me",
-    "Alpha Male",
-    "Dark Soul",
-    "Own Rules",
-    "Unstoppable",
-    "Pure Attitude"
-   ]
+   "phrases": []
   },
   {
    "slug": "gaming",
    "name": "Gaming",
-   "phrases": [
-    "Headshot Only",
-    "Booyah",
-    "Rush Master",
-    "Sniper Elite",
-    "Clutch God",
-    "Pro Player",
-    "Rank Pusher",
-    "Heroic Soul",
-    "Grandmaster",
-    "Last Zone",
-    "One Tap",
-    "Squad Leader"
-   ]
+   "phrases": []
   },
   {
    "slug": "clan",
    "name": "Clan & Guild",
-   "phrases": [
-    "Guild Leader",
-    "Clan Legend",
-    "Team Elite",
-    "Squad Goals",
-    "Family First",
-    "War Ready",
-    "Brothers",
-    "Ghost Squad",
-    "Royal Clan",
-    "United",
-    "Top Guild",
-    "Elite Force"
-   ]
+   "phrases": []
   },
   {
    "slug": "love",
    "name": "Love",
-   "phrases": [
-    "Love You",
-    "My Queen",
-    "Only You",
-    "Forever Mine",
-    "Heart Beat",
-    "True Love",
-    "My Everything",
-    "Soulmate",
-    "Sweet Heart",
-    "Always Yours",
-    "Mine Forever",
-    "Love Story"
-   ]
+   "phrases": []
   },
   {
    "slug": "sad",
    "name": "Sad",
-   "phrases": [
-    "Broken Soul",
-    "Lonely Night",
-    "Lost Alone",
-    "Silent Tears",
-    "Empty Heart",
-    "Missing You",
-    "Hurt Inside",
-    "Fading Away",
-    "No One",
-    "Pain Within",
-    "Cold World",
-    "Lost Hope"
-   ]
+   "phrases": []
   },
   {
    "slug": "funny",
    "name": "Funny",
-   "phrases": [
-    "Noob Slayer",
-    "Lag Victim",
-    "Pro Noob",
-    "Just Vibing",
-    "Chill Bro",
-    "Camper King",
-    "Snack Break",
-    "Ping 999",
-    "Oops Dead",
-    "Lucky Guy",
-    "Not Pro",
-    "Bush Camper"
-   ]
+   "phrases": []
   },
   {
    "slug": "stylish",
    "name": "Stylish",
-   "phrases": [
-    "Royal Vibes",
-    "Style King",
-    "Cool Boy",
-    "Neon Soul",
-    "Star Boy",
-    "Golden Era",
-    "Diamond",
-    "Swag Mode",
-    "Ice Cold",
-    "Rare Gem",
-    "Classy",
-    "Legend Vibes"
-   ]
+   "phrases": []
   },
   {
    "slug": "motivation",
    "name": "Motivation",
-   "phrases": [
-    "Never Quit",
-    "Stay Strong",
-    "Rise Again",
-    "Keep Going",
-    "Be Fearless",
-    "Dream Big",
-    "Hustle Hard",
-    "Stay Humble",
-    "Believe",
-    "Work Silently",
-    "No Limits",
-    "Win Daily"
-   ]
+   "phrases": []
   }
  ],
  "palettes": [

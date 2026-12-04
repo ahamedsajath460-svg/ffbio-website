@@ -71,6 +71,9 @@ func Build(d *Data, target, maxLen int) ([]Record, error) {
 			phrases = append(phrases, phrase{ci, p})
 		}
 	}
+	if len(phrases) == 0 {
+		return nil, nil // no ready-made phrases in data.json: nothing to build
+	}
 	palettes := make([][]bio.RGB, len(d.Palettes))
 	for i, p := range d.Palettes {
 		for _, h := range p.Colors {

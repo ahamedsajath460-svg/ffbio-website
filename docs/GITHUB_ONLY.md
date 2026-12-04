@@ -1,6 +1,6 @@
 # GitHub-only hosting (no server, no database)
 
-The app runs fully in the browser and is hosted on GitHub Pages. Bios are generated offline inside the app (tabs: Trending, Premium, Premium Coloured, plus one per category).
+The app runs fully in the browser and is hosted on GitHub Pages. Bios are not stored in the app: every bio is loaded from the JSON API (see below). The editor still builds your own custom bios.
 Favourites and copy history are kept in browser storage. There are no ads.
 
 1. Repo **Settings > Pages > Source: GitHub Actions**.
@@ -9,3 +9,8 @@ Favourites and copy history are kept in browser storage. There are no ads.
 4. Site: `https://YOURNAME.github.io/REPO/`
 
 The Go backend, PostgreSQL, Redis and Render files are not used by the app; they are left in the repo.
+
+## Bio API (live bios)
+The home tabs and search load bios from the static JSON API (`lib/data/bio_api.dart`, `BioApi.base`).
+Trending = `bios/N.json`, category tabs = `category/<slug>/N.json`, search = `all.json`.
+To add a category tab, add its slug to `libCategories` in `lib/core/lib_data.dart`.

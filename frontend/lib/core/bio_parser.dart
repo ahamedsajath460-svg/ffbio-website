@@ -45,13 +45,19 @@ List<BioSpan> parseBio(String code) {
           i = end + 1;
           continue;
         }
-        if (tag == 'b' || tag == 'i') {
+        final t = tag.toLowerCase();
+        if (t == 'b' || t == 'i') {
           flush();
-          if (tag == 'b') {
+          if (t == 'b') {
             bold = true;
           } else {
             italic = true;
           }
+          i = end + 1;
+          continue;
+        }
+        // [C] (centre) and [U] (underline) are valid in-game tags: hide them.
+        if (t == 'c' || t == 'u') {
           i = end + 1;
           continue;
         }

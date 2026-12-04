@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../core/bio_library.dart';
 import '../core/theme.dart';
+import '../data/bio_api.dart';
 import '../data/models.dart';
 import 'bio_card.dart';
 import 'editor_page.dart';
@@ -25,12 +26,18 @@ class _HomePageState extends State<HomePage> {
 
   final _scroll = ScrollController();
   final _scaffoldKey = GlobalKey<ScaffoldState>();
-  final _cache = <String, Bio>{};
+  final _data = <String, _TabData>{};
 
   int _tabIndex = 0;
-  int _count = _pageSize;
 
   BioTab get _tab => bioTabs[_tabIndex];
+  _TabData get _td => _data.putIfAbsent(_tab.id, _TabData.new);
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
 
   @override
   void dispose() {
@@ -38,14 +45,37 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  Bio _bio(int i) => _cache.putIfAbsent('${_tab.id}:$i', () => BioLibrary.bioAt(_tab, i));
+  /// Loads the next batch of bios for the current tab from the API.
+  Future<void> _load() async {
+    final tab = _tab;
+    final d = _data.putIfAbsent(tab.id, _TabData.new);
+    if (d.loading || d.done) return;
+    setState(() {
+      d.loading = true;
+      d.failed = false;
+    });
+    var got = 0;
+    try {
+      // Premium / Coloured are filtered views, so keep fetching until a batch is full.
+      for (var tries = 0; tries < 10 && got < _pageSize && !d.done; tries++) {
+        final page = await BioApi.fetchPage(BioApi.sourceFor(tab), d.nextPage);
+        d.nextPage++;
+        final items = page.bios.where((b) => BioApi.accepts(tab, b)).toList();
+        d.bios.addAll(items);
+        got += items.length;
+        if (!page.hasMore) d.done = true;
+      }
+    } catch (_) {
+      d.failed = true;
+    }
+    if (!mounted) return;
+    setState(() => d.loading = false);
+  }
 
   void _selectTab(int i) {
     if (i == _tabIndex) return;
-    setState(() {
-      _tabIndex = i;
-      _count = _pageSize;
-    });
+    setState(() => _tabIndex = i);
+    _load();
   }
 
   void _openEditor([String? text]) {
@@ -87,6 +117,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     final tab = _tab;
+    final td = _td;
     return Scaffold(
       key: _scaffoldKey,
       endDrawer: MenuDrawer(
@@ -122,17 +153,34 @@ class _HomePageState extends State<HomePage> {
                 delegate: SliverChildBuilderDelegate(
                   (context, i) => BioCard(
                     key: ValueKey('${tab.id}:$i'),
-                    bio: _bio(i),
+                    bio: td.bios[i],
                     onEdit: (b) => _openEditor(b.plain),
                   ),
-                  childCount: _count,
+                  childCount: td.bios.length,
                 ),
               ),
             ),
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                child: _count < BioLibrary.maxPerTab
+                child: td.loading
+                    ? const Center(
+                        child: SizedBox(
+                          width: 28,
+                          height: 28,
+                          child: CircularProgressIndicator(strokeWidth: 3, color: Brand.red),
+                        ),
+                      )
+                    : td.failed
+                    ? Center(
+                        child: Column(mainAxisSize: MainAxisSize.min, children: [
+                          const Text('Could not load bios. Check your internet.',
+                              style: TextStyle(color: Brand.muted, fontSize: 13)),
+                          const SizedBox(height: 8),
+                          OutlinedButton(onPressed: _load, child: const Text('Retry')),
+                        ]),
+                      )
+                    : !td.done
                     ? Center(
                         child: DecoratedBox(
                           decoration: BoxDecoration(
@@ -146,7 +194,7 @@ class _HomePageState extends State<HomePage> {
                               minimumSize: const Size(130, 44),
                               shape: const StadiumBorder(),
                             ),
-                            onPressed: () => setState(() => _count = math.min(_count + _pageSize, BioLibrary.maxPerTab)),
+                            onPressed: _load,
                             child: const Row(mainAxisSize: MainAxisSize.min, children: [
                               Text('Load More', style: TextStyle(fontWeight: FontWeight.w700)),
                               SizedBox(width: 4),
@@ -155,11 +203,15 @@ class _HomePageState extends State<HomePage> {
                           ),
                         ),
                       )
-                    : const Center(
+                    : Center(
                         child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 24),
-                          child: Text('That is all for this tab. Try another tab or use search.',
-                              textAlign: TextAlign.center, style: TextStyle(color: Brand.muted, fontSize: 13)),
+                          padding: const EdgeInsets.symmetric(horizontal: 24),
+                          child: Text(
+                              td.bios.isEmpty
+                                  ? 'No bios yet. Use the editor to make your own.'
+                                  : 'That is all for this tab. Try another tab or use search.',
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(color: Brand.muted, fontSize: 13)),
                         ),
                       ),
               ),
@@ -170,6 +222,13 @@ class _HomePageState extends State<HomePage> {
       ),
     );
   }
+}
+
+/// Bios loaded so far for one tab.
+class _TabData {
+  final List<Bio> bios = [];
+  int nextPage = 1;
+  bool loading = false, done = false, failed = false;
 }
 
 class _TopBar extends StatelessWidget {
@@ -293,7 +352,7 @@ class _SearchBar extends StatelessWidget {
               Icon(Icons.search_rounded, size: 22, color: Brand.redBright),
               SizedBox(width: 10),
               Expanded(
-                child: Text('Search bios or type your name',
+                child: Text('Search bios',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(color: Brand.muted, fontSize: 14)),

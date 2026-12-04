@@ -1,4 +1,5 @@
-// GENERATED from backend/internal/seed/data.json - phrases, palettes and decorations.
+// Phrase lists are empty: add your own phrases to a category to get bios in its tab.
+// Palettes and decorations are kept.
 // The app is fully offline: no API, no server, no keys.
 
 class LibCategory {
@@ -14,14 +15,21 @@ class LibPalette {
 }
 
 const libCategories = <LibCategory>[
-  LibCategory('attitude', 'Attitude', ['King of Kings', 'No Mercy', 'Born to Rule', 'Dont Mess', 'Silent Killer', 'Boss Mode', 'Fear Me', 'Alpha Male', 'Dark Soul', 'Own Rules', 'Unstoppable', 'Pure Attitude']),
-  LibCategory('gaming', 'Gaming', ['Headshot Only', 'Booyah', 'Rush Master', 'Sniper Elite', 'Clutch God', 'Pro Player', 'Rank Pusher', 'Heroic Soul', 'Grandmaster', 'Last Zone', 'One Tap', 'Squad Leader']),
-  LibCategory('clan', 'Clan & Guild', ['Guild Leader', 'Clan Legend', 'Team Elite', 'Squad Goals', 'Family First', 'War Ready', 'Brothers', 'Ghost Squad', 'Royal Clan', 'United', 'Top Guild', 'Elite Force']),
-  LibCategory('love', 'Love', ['Love You', 'My Queen', 'Only You', 'Forever Mine', 'Heart Beat', 'True Love', 'My Everything', 'Soulmate', 'Sweet Heart', 'Always Yours', 'Mine Forever', 'Love Story']),
-  LibCategory('sad', 'Sad', ['Broken Soul', 'Lonely Night', 'Lost Alone', 'Silent Tears', 'Empty Heart', 'Missing You', 'Hurt Inside', 'Fading Away', 'No One', 'Pain Within', 'Cold World', 'Lost Hope']),
-  LibCategory('funny', 'Funny', ['Noob Slayer', 'Lag Victim', 'Pro Noob', 'Just Vibing', 'Chill Bro', 'Camper King', 'Snack Break', 'Ping 999', 'Oops Dead', 'Lucky Guy', 'Not Pro', 'Bush Camper']),
-  LibCategory('stylish', 'Stylish', ['Royal Vibes', 'Style King', 'Cool Boy', 'Neon Soul', 'Star Boy', 'Golden Era', 'Diamond', 'Swag Mode', 'Ice Cold', 'Rare Gem', 'Classy', 'Legend Vibes']),
-  LibCategory('motivation', 'Motivation', ['Never Quit', 'Stay Strong', 'Rise Again', 'Keep Going', 'Be Fearless', 'Dream Big', 'Hustle Hard', 'Stay Humble', 'Believe', 'Work Silently', 'No Limits', 'Win Daily']),
+  LibCategory('general', 'General', <String>[]),
+  LibCategory('gamer', 'Gamer', <String>[]),
+  LibCategory('gradient', 'Gradient', <String>[]),
+  LibCategory('attitude', 'Attitude', <String>[]),
+  LibCategory('love', 'Love', <String>[]),
+  LibCategory('status', 'Status', <String>[]),
+  LibCategory('tamil', 'Tamil', <String>[]),
+  LibCategory('animal', 'Animal', <String>[]),
+  LibCategory('weapon', 'Weapon', <String>[]),
+  LibCategory('social', 'Social', <String>[]),
+  LibCategory('sad', 'Sad', <String>[]),
+  LibCategory('block-text', 'Block Text', <String>[]),
+  LibCategory('islamic', 'Islamic', <String>[]),
+  LibCategory('flag', 'Flag', <String>[]),
+  LibCategory('verified', 'Verified', <String>[]),
 ];
 
 const libPalettes = <LibPalette>[
