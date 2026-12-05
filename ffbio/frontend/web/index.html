@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="Free Fire Bio Code">
+  <meta name="theme-color" content="#070708">
+  <title>FF Bio Code</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    html, body { margin: 0; height: 100%; background: #070708; overscroll-behavior: none; }
+
+    /* ===== LOADING PAGE (3 pulse dots) - removed when Flutter draws its first frame ===== */
+    /* Lightweight: only transform animations */
+    #loader, #loader * { margin: 0; padding: 0; box-sizing: border-box; }
+    #loader {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 38%, #2e0910 0%, #0a0a0a 60%);
+      font-family: Roboto, Arial, sans-serif;
+      transition: opacity .4s ease;
+      /* text can not be selected / copied on the loading page */
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+    }
+    #loader, #loader * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    #loader.hide { opacity: 0; pointer-events: none; }
+
+    /* stylish title (2 lines) */
+    #loader .logo { display: flex; flex-direction: column; align-items: center; transform: skewX(-8deg); }
+    #loader .row { display: flex; justify-content: center; }
+    #loader .row span {
+      display: inline-block; will-change: transform;
+      animation: ld-letter 1.5s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.08s);
+    }
+    #loader .row span.sp { width: .35em; }
+
+    /* line 1: solid fire-gradient letters, big */
+    #loader .l1 { font-size: min(46px, 12.5vw); font-weight: 900; letter-spacing: 4px; line-height: 1; }
+
+    /* line 2: hollow outlined letters, wide spacing */
+    #loader .l2 { margin-top: 6px; font-size: min(30px, 8.5vw); font-weight: 900; letter-spacing: min(12px, 3vw); line-height: 1; }
+    #loader .l2 span { color: transparent; -webkit-text-stroke: 1.6px #ff7a1a; }
+
+    /* tag line with side bars */
+    #loader .tag { margin-top: 12px; display: flex; align-items: center; gap: 10px; }
+    #loader .tag b { display: block; width: 34px; height: 2px; background: linear-gradient(90deg, transparent, #ff7a1a); }
+    #loader .tag b:last-child { transform: scaleX(-1); }
+    #loader .tag em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 6px; color: rgba(255,255,255,.55); text-transform: uppercase; }
+
+    #loader .tag em i { font-style: normal; display: inline-block; min-width: 3.4ch; text-align: left; color: #ff7a1a; font-variant-numeric: tabular-nums; }
+
+    /* 3 dots */
+    #loader .dots { margin-top: 34px; display: flex; align-items: center; gap: 22px; height: 60px; }
+    #loader .dots i {
+      display: block; width: 26px; height: 26px; border-radius: 50%;
+      animation: ld-pulse 1.5s ease-in-out infinite;
+      will-change: transform;
+    }
+    #loader .dots i:nth-child(1) { background: #ff3b1f; }
+    #loader .dots i:nth-child(2) { background: #ff7a1a; animation-delay: .22s; }
+    #loader .dots i:nth-child(3) { background: #ffb81c; animation-delay: .44s; }
+
+    @keyframes ld-pulse {
+      0%, 45%, 100% { transform: translateY(0) scale(1); }
+      18%           { transform: translateY(-10px) scale(1.5); }
+    }
+    @keyframes ld-letter {
+      0%, 40%, 100% { transform: translateY(0) scale(1); }
+      15%           { transform: translateY(-7px) scale(1.14); }
+    }
+    @media (prefers-reduced-motion: reduce) { #loader .dots i, #loader .row span { animation-duration: 3s; } }
+  </style>
+</head>
+<body>
+  <div id="loader">
+    <div class="logo">
+      <div class="row l1" id="l1" aria-label="FREE FIRE"></div>
+      <div class="row l2" id="l2" aria-label="BIO CODE"></div>
+    </div>
+    <div class="tag"><b></b><em>Loading <i id="ld-pct">0%</i></em><b></b></div>
+    <div class="dots"><i></i><i></i><i></i></div>
+  </div>
+
+  <script>
+    // build the title letters (line 1 = fire gradient colour, line 2 = outlined)
+    (function () {
+      var stops = [[255,59,31],[255,122,26],[255,184,28]];
+      function build(id, txt, colour, offset) {
+        var box = document.getElementById(id);
+        for (var i = 0; i < txt.length; i++) {
+          var s = document.createElement('span');
+          s.style.setProperty('--i', i + offset);
+          if (txt[i] === ' ') { s.className = 'sp'; }
+          else {
+            s.textContent = txt[i];
+            if (colour) {
+              var f = i / (txt.length - 1) * 2, k = Math.min(1, Math.floor(f)), m = f - k;
+              var a = stops[k], b = stops[k + 1] || stops[k];
+              s.style.color = 'rgb(' + [0,1,2].map(function (n) { return Math.round(a[n] + (b[n] - a[n]) * m); }).join(',') + ')';
+            }
+          }
+          box.appendChild(s);
+        }
+      }
+      build('l1', 'FREE FIRE', true, 0);
+      build('l2', 'BIO CODE', false, 9);
+    })();
+
+    // REAL loading progress: follows the actual Flutter start-up stages.
+    //   html -> boot (downloading main.dart.js: REAL bytes) -> entry (main.dart.js ready)
+    //   -> engine (engine initialised) -> run (runApp) -> frame (first frame drawn = 100%)
+    // flutter_bootstrap.js reports the stages through window.ffStage(name).
+    (function () {
+      var L = document.getElementById('loader'), pctEl = document.getElementById('ld-pct');
+      var STAGES = {
+        html:   [4, 20],     // [floor, ceiling] in %
+        boot:   [20, 58],
+        entry:  [60, 82],
+        engine: [85, 94],
+        run:    [94, 99],
+        frame:  [100, 100]
+      };
+      var ORDER = ['html', 'boot', 'entry', 'engine', 'run', 'frame'];
+      var stage = 'html', stageAt = Date.now(), t0 = Date.now();
+      var p = 0, shown = -1, done = false;
+      var MIN_SHOW = 600;               // ms - so the 100% is always seen
+
+      var bytesFrac = -1;               // real download fraction of main.dart.js (0..1), -1 = unknown
+      window.ffBytes = function (got, total) { bytesFrac = total > 0 ? Math.min(0.97, got / total) : -1; };
+      L.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      L.addEventListener('selectstart', function (e) { e.preventDefault(); });
+
+      window.ffStage = function (name) {
+        if (ORDER.indexOf(name) > ORDER.indexOf(stage)) { stage = name; stageAt = Date.now(); }
+      };
+      window.addEventListener('flutter-first-frame', function () { window.ffStage('frame'); });
+      // Safety net so the loader can never get stuck.
+      setTimeout(function () { window.ffStage('frame'); }, 20000);
+
+      function finish() {
+        if (done) return;
+        done = true;
+        setTimeout(function () {
+          L.classList.add('hide');
+          setTimeout(function () { if (L.parentNode) L.parentNode.removeChild(L); }, 450);
+        }, 250);
+      }
+
+      function tick() {
+        var st = STAGES[stage], target;
+        if (stage === 'frame') target = 100;
+        else if (stage === 'boot' && bytesFrac >= 0) target = st[0] + (st[1] - st[0]) * bytesFrac;   // real bytes
+        else target = st[0] + (st[1] - st[0]) * (1 - Math.exp(-(Date.now() - stageAt) / 3000));
+        p += (target - p) * 0.15;
+        if (target === 100 && 100 - p < 0.5) p = 100;
+        var n = Math.floor(p);
+        if (n !== shown) { shown = n; pctEl.textContent = n + '%'; }
+        if (p >= 100 && Date.now() - t0 >= MIN_SHOW) { finish(); return; }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
